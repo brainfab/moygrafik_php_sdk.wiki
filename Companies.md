@@ -19,7 +19,7 @@ $client->authenticate([
     'password'   => 'your password',
 ]);
 
-$companies = $client->companies->listCompanies();
+$companies = $client->companies()->listCompanies();
 foreach ($companies as $company) {
     echo $company->name . "<br>";
 }
@@ -45,5 +45,5 @@ $client->authenticate([
     'password'   => 'your password',
 ]);
 
-$companyId = $client->companies->getCompanyIdBySlug('my-company-slug');
+$companyId = $client->companies()->getCompanyIdBySlug('my-company-slug');
 ```
