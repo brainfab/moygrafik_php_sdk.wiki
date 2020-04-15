@@ -21,7 +21,7 @@ $client->authenticate([
     'password'   => 'your password',
 ]);
 
-$companies = $client->companies->listCompanies();
+$companies = $client->companies()->listCompanies();
 $company = $companies[0];
 $employeeId = 123;
 
