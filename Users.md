@@ -18,5 +18,5 @@ $client->authenticate([
     'password'   => 'your password',
 ]);
 
-$me = $client->users->me();
+$me = $client->users()->me();
 ```
