@@ -18,9 +18,9 @@ $client->authenticate([
     'password'   => 'your password',
 ]);
 
-$companies = $client->companies->listCompanies();
+$companies = $client->companies()->listCompanies();
 $company = $companies[0];
-$employees = $client->employees->listEmployees($company);
+$employees = $client->employees()->listEmployees($company->id);
 
 foreach ($employees as $employee) {
     echo $employee->firstName . " " . $employee->lastName;
@@ -47,10 +47,10 @@ $client->authenticate([
     'password'   => 'your password',
 ]);
 
-$companies = $client->companies->listCompanies();
+$companies = $client->companies()->listCompanies();
 $company = $companies[0];
 $employeeId = 123;
-$employee = $client->employees->getEmployee($company, $employeeId);
+$employee = $client->employees()->getEmployee($company->id, $employeeId);
 
 echo $employee->firstName . " " . $employee->lastName;
 ```
@@ -75,10 +75,10 @@ $client->authenticate([
     'password'   => 'your password',
 ]);
 
-$companies = $client->companies->listCompanies();
+$companies = $client->companies()->listCompanies();
 $company = $companies[0];
 $employeeId = 123;
-$employeeSettings = $client->employees->getEmployeeSettings($company, $employeeId);
+$employeeSettings = $client->employees()->getEmployeeSettings($company->id, $employeeId);
 ```
 
 ## Create Employee
@@ -104,7 +104,7 @@ $client->authenticate([
     'password'   => 'your password',
 ]);
 
-$companies = $client->companies->listCompanies();
+$companies = $client->companies()->listCompanies();
 $company = $companies[0];
 $employee = new Employee();
 $employee->firstName = 'John';
@@ -116,5 +116,5 @@ $employee->positions = [1,2];
 $employee->sites = [1,2];
 $employee->subdivisions = [1,2];
 
-$newEmployee = $client->employees->insert($company, $employee);
+$newEmployee = $client->employees()->insert($company->id, $employee);
 ```
