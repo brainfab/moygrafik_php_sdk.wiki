@@ -31,5 +31,5 @@ $presence->data->employeeId = $employeeId;
 $presence->trackingDate = date(DATE_ISO8601);
 $presence->action = Presence::TRACK_ACTION_TOGGLE;
 
-$track = $client->presence->track($company, $presence);
+$track = $client->presence()->track($company->id, $presence);
 ```
